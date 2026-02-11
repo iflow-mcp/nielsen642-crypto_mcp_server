@@ -4,6 +4,10 @@ from .tools.stream_ticker import stream_ticker
 from .tools.get_ohclv import get_ohclv
 import asyncio
 
+def main_wrapper():
+    """Wrapper function to call async main() for console script entry point"""
+    asyncio.run(main())
+
 async def main():
     server = CryptoMCPServer()
 
@@ -152,4 +156,3 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
-

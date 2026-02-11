@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_nielsen642-crypto_mcp_server"
+version = "0.1.0"
+description = "Crypto MCP Server - Provides real-time and historical cryptocurrency market data using ccxt"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Nielsen642"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "ccxt==3.0.82",
+]
+
+[project.scripts]
+crypto-mcp-server = "server.main:main_wrapper"
+
+[project.optional-dependencies]
+dev = [
+    "pytest==7.4.0",
+    "pytest-asyncio==0.21.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["server*"]
+
+[tool.setuptools.package-data]
+server = ["py.typed"]
